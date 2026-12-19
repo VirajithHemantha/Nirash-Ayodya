@@ -155,7 +155,8 @@ export default function Invitation({ guest }: { guest?: string }) {
                   </div>
                 )}
                 <article className={`person reveal ${i === 0 ? "is-bride" : "is-groom"}`}>
-                  <div className="portrait">
+                  {p.photo && (
+<div className="portrait">
                     <Framed name="frameArch" className="person-frame" sizes="(max-width: 600px) 70vw, 260px" pad={-1.4}>
                       <div className="portrait-photo">
                         <Image
@@ -173,6 +174,7 @@ export default function Invitation({ guest }: { guest?: string }) {
                       <Orn name={i === 0 ? "butterflyBlue" : "butterflyIvory"} sizes="50px" />
                     </div>
                   </div>
+)}
                   <p className="person-role">{i === 0 ? "The Bride" : "The Groom"}</p>
                   <h4 className="script">{p.full}</h4>
                   <span className="person-rule" aria-hidden="true" />
@@ -181,7 +183,8 @@ export default function Invitation({ guest }: { guest?: string }) {
                     <br />
                     <span>{p.parents}</span>
                   </p>
-                  <a className="ig" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer">
+                  {p.instagram && (
+<a className="ig" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <rect x="3" y="3" width="18" height="18" rx="5" />
                       <circle cx="12" cy="12" r="4" />
@@ -189,6 +192,7 @@ export default function Invitation({ guest }: { guest?: string }) {
                     </svg>
                     {p.instagram}
                   </a>
+)}
                 </article>
               </div>
             ))}
@@ -206,7 +210,7 @@ export default function Invitation({ guest }: { guest?: string }) {
                 <Framed key={e.name} name="frameVelvet" className="event-frame reveal" sizes="340px" pad={5}>
                   <h4 className="script">{e.name}</h4>
                   <p className="day">{e.day}</p>
-                  <p className="time">{e.time}</p>
+                  {e.time && <p className="time">{e.time}</p>}
                   <p className="place">
                     <b>{e.venue}</b>
                     <br />
@@ -221,10 +225,11 @@ export default function Invitation({ guest }: { guest?: string }) {
           </section>
         </div>
 
-        <WeddingTimeline />
+        {inv.timeline.length > 0 && <WeddingTimeline />}
 
         {/* Story */}
-        <section className="section story-sec" id="story">
+        {inv.story.length > 0 && (
+<section className="section story-sec" id="story">
           <Orn name="branch" className="story-branch" sizes="220px" />
           <Butterfly ivory className="b-story" />
           <SectionTitle eyebrow="Our Journey" title="Love Story" />
@@ -238,21 +243,26 @@ export default function Invitation({ guest }: { guest?: string }) {
             ))}
           </ol>
         </section>
+)}
 
         <RibbonDivider />
 
         {/* Gallery */}
-        <section className="section" id="gallery">
+        {inv.gallery.length > 0 && (
+<section className="section" id="gallery">
           <SectionTitle eyebrow="Moments" title="Our Gallery" />
           <Gallery images={inv.gallery} />
         </section>
+)}
 
         {/* RSVP */}
-        <section className="section rsvp-sec" id="rsvp">
+        {inv.whatsapp && (
+<section className="section rsvp-sec" id="rsvp">
           <Orn name="floralBlue" className="corner bl" sizes="220px" />
           <SectionTitle eyebrow="Kindly Reply" title="RSVP" />
           <RsvpForm defaultName={guest} couple={couple} whatsapp={inv.whatsapp} />
         </section>
+)}
 
         {/* Wishes */}
         <section className="section" id="wishes">

@@ -490,7 +490,8 @@ body:not(.locked) .music-btn { display: grid; }
 
 @media (max-width: 600px) {
   .section { padding: 64px 16px; }
-  .people { gap: 10px; }
+  .people { flex-direction: column; align-items: center; gap: 18px; }
+  .person { flex: none; width: 100%; }
   .amp-seal { width: 66px; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .grid button:nth-child(6) { grid-column: span 1; grid-row: span 1; }
